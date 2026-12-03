@@ -7,11 +7,14 @@ const CONFIG = {
   // (At or below maintenance = GREEN)
   yellowTolerancePercent: 10,
 
+  // Only used if your sheet shows dates with a 2-digit year, like 26-12-3.
+  // "ymd" = year-month-day (26-12-3 is 3 Dec 2026), "dmy" = day-month-year.
+  shortDateOrder: "ymd",
+
   // Where the data comes from. Use ONE:
   //  1) An Excel file in this repo:          "data.xlsx"
   //  2) A published Google Sheet CSV link:   "https://docs.google.com/spreadsheets/d/e/XXXX/pub?output=csv"
-  // source: "data.xlsx",
-  source: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQmR2EWoQhk7Idd6H-zthfclNCiwWjs48fUtrDN5AV6tLYb7e1t4qF9bM-kWMtpLV_FwW88CQptFJG6/pub?gid=0&single=true&output=csv",
+  source: "data.xlsx",
 };
 /* =============================================== */
 
@@ -41,9 +44,20 @@ async function load() {
 
 function normDate(v) {
   const s = String(v).trim();
-  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
-  const m = s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})$/); // d/m/yyyy (Indian format)
-  if (m) return `${m[3].length === 2 ? "20" + m[3] : m[3]}-${pad(m[2])}-${pad(m[1])}`;
+  // yyyy-m-d  (also yyyy/m/d)
+  let m = s.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
+  if (m) return `${m[1]}-${pad(m[2])}-${pad(m[3])}`;
+  // d/m/yyyy  (day first, 4-digit year)
+  m = s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+  if (m) return `${m[3]}-${pad(m[2])}-${pad(m[1])}`;
+  // Two-digit year formats such as 26-12-3. Order is set by CONFIG.shortDateOrder
+  m = s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{1,2})$/);
+  if (m) {
+    const [a, b, c] = m.slice(1).map(Number);
+    return CONFIG.shortDateOrder === "dmy"
+      ? `20${pad(c)}-${pad(b)}-${pad(a)}`
+      : `20${pad(a)}-${pad(b)}-${pad(c)}`;
+  }
   const d = new Date(s);
   return isNaN(d) ? null : key(d.getFullYear(), d.getMonth(), d.getDate());
 }
