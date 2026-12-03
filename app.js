@@ -10,7 +10,8 @@ const CONFIG = {
   // Where the data comes from. Use ONE:
   //  1) An Excel file in this repo:          "data.xlsx"
   //  2) A published Google Sheet CSV link:   "https://docs.google.com/spreadsheets/d/e/XXXX/pub?output=csv"
-  source: "data.xlsx",
+  // source: "data.xlsx",
+  source: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQmR2EWoQhk7Idd6H-zthfclNCiwWjs48fUtrDN5AV6tLYb7e1t4qF9bM-kWMtpLV_FwW88CQptFJG6/pub?gid=0&single=true&output=csv",
 };
 /* =============================================== */
 
