@@ -1,7 +1,7 @@
 /* ============ SETTINGS — edit these ============ */
 const CONFIG = {
   // Your daily maintenance calories
-  maintenance: 2200,
+  maintenance: 2175,
 
   // Up to this % above maintenance shows YELLOW; beyond it shows RED.
   // (At or below maintenance = GREEN)
