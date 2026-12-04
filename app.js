@@ -222,13 +222,13 @@ function render() {
   }
   $('grid').innerHTML = html
 
-  const diff = ms.avg - CONFIG.maintenance
+  const diff = ms.estAvg - CONFIG.maintenance
   const st = streaks()
   const high = ms.entries.reduce((a, b) => (b.total > (a ? a.total : 0) ? b : a), null)
   const low = ms.entries.reduce((a, b) => (!a || b.total < a.total ? b : a), null)
   $('stats').innerHTML = [
     [ms.logged, 'days logged'],
-    [fmt(ms.avg), 'avg kcal / day'],
+    [ms.logged ? fmt(ms.estAvg) : '–', `avg kcal / day (${ms.estDays} full day${ms.estDays === 1 ? '' : 's'})`],
     [ms.logged ? `${ms.good}<small>/${ms.logged}</small>` : '–', 'days on target'],
     [ms.logged ? (diff > 0 ? '+' : '') + fmt(diff) : '–', 'avg vs maintenance'],
     [`🔥 ${st.logging}`, `day streak · best ${st.best}`],
