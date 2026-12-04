@@ -24,6 +24,8 @@
       </div>
     </header>
 
+    <section class="weight" id="weightCard" aria-label="Weight estimate"></section>
+
     <section class="stats" id="stats"></section>
 
     <div class="legend">
@@ -38,6 +40,12 @@
       <div class="dow" id="dow"></div>
       <div class="grid" id="grid"></div>
     </section>
+
+    <section class="insights">
+      <div class="card wide"><h4>Daily calories vs maintenance</h4><div id="chart"></div></div>
+      <div class="card" id="mealSplit"></div>
+      <div class="card" id="topFoods"></div>
+    </section>
   </main>
 
   <div class="overlay" id="overlay" hidden>
@@ -47,6 +55,7 @@
       <p class="dtotal" id="dTotal"></p>
       <div class="bar" id="dBar"></div>
       <div id="dBody"></div>
+      <div class="dnav"><button id="prevDay">‹ Previous day</button><button id="nextDay">Next day ›</button></div>
     </div>
   </div>
 
