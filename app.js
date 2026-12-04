@@ -160,7 +160,7 @@ function weightCard(ms) {
     const endW = start.v - toEnd
     const cls = daily >= 0 ? 'loss' : 'gain'
     cells.push(['Estimate so far', kg(start.v - soFar) + ' kg', `from ${ms.estDays} full day${ms.estDays === 1 ? '' : 's'}`])
-    cells.push([`Estimated ${nice(last, { day: 'numeric', month: 'short' })}`, kg(endW) + ' kg',
+    cells.push([`Est. ${nice(last, { day: 'numeric', month: 'short' })}`, kg(endW) + ' kg',
       `${toEnd >= 0 ? '−' : '+'}${kg(Math.abs(toEnd))} kg this month`, 'hero ' + cls])
     cells.push([daily >= 0 ? 'Avg daily deficit' : 'Avg daily surplus', fmt(Math.abs(daily)) + ' kcal',
       `≈ ${kg(Math.abs((daily * 7) / CONFIG.kcalPerKg))} kg / week`])
