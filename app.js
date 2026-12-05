@@ -2,14 +2,16 @@
 const CONFIG = {
   // Your daily maintenance calories
   maintenance: 2175,
-  // true = today's calories count in the estimate right away (live)
-  // false = wait until the day is over
-  countToday: true,
+
   // Up to this % above maintenance shows YELLOW; beyond it shows RED.
   yellowTolerancePercent: 10,
 
   // kcal needed to gain/lose 1 kg of body weight (7700 is the common estimate)
   kcalPerKg: 7700,
+
+  // false = estimate waits for the day to end, true = today counts live.
+  // (The button at the top right switches this and remembers your choice.)
+  countToday: false,
 
   // Only used if your sheet shows dates with a 2-digit year, like 26-12-3.
   // "ymd" = year-month-day, "dmy" = day-month-year.
@@ -114,8 +116,7 @@ function monthStats(y, m) {
   out.avg = out.logged ? out.sum / out.logged : 0
   // For the weight estimate, skip today (the day is unfinished) when earlier days exist
   const n = new Date(), tk = key(n.getFullYear(), n.getMonth(), n.getDate())
-  // const done = out.entries.filter((e) => e.k !== tk)
-const done = out.entries.filter((e) => CONFIG.countToday || e.k !== tk)
+  const done = out.entries.filter((e) => CONFIG.countToday || e.k !== tk)
   out.estDays = done.length
   out.estAvg = done.length ? done.reduce((a, e) => a + e.total, 0) / done.length : out.avg
   if (!done.length) out.estDays = out.logged
@@ -207,6 +208,9 @@ function insights(ms) {
 
 /* ---------- Render ---------- */
 function render() {
+  const lt = $('liveToggle')
+  lt.setAttribute('aria-pressed', CONFIG.countToday)
+  lt.textContent = CONFIG.countToday ? 'Live today: ON' : 'Live today: OFF'
   const y = view.getFullYear(), m = view.getMonth()
   $('monthLabel').textContent = view.toLocaleString('en', { month: 'long', year: 'numeric' })
   $('goalText').textContent = `Maintenance: ${fmt(CONFIG.maintenance)} kcal/day`
@@ -279,6 +283,15 @@ const closeDay = () => ($('overlay').hidden = true)
 
 /* ---------- Events ---------- */
 function init() {
+  try {
+    const saved = localStorage.getItem('countToday')
+    if (saved !== null) CONFIG.countToday = saved === '1'
+  } catch {}
+  $('liveToggle').onclick = () => {
+    CONFIG.countToday = !CONFIG.countToday
+    try { localStorage.setItem('countToday', CONFIG.countToday ? '1' : '0') } catch {}
+    render()
+  }
   $('dow').innerHTML = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => `<div>${d}</div>`).join('')
   $('prev').onclick = () => { view.setMonth(view.getMonth() - 1); render() }
   $('next').onclick = () => { view.setMonth(view.getMonth() + 1); render() }
