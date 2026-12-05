@@ -2,7 +2,9 @@
 const CONFIG = {
   // Your daily maintenance calories
   maintenance: 2175,
-
+  // true = today's calories count in the estimate right away (live)
+  // false = wait until the day is over
+  countToday: true,
   // Up to this % above maintenance shows YELLOW; beyond it shows RED.
   yellowTolerancePercent: 10,
 
@@ -112,7 +114,8 @@ function monthStats(y, m) {
   out.avg = out.logged ? out.sum / out.logged : 0
   // For the weight estimate, skip today (the day is unfinished) when earlier days exist
   const n = new Date(), tk = key(n.getFullYear(), n.getMonth(), n.getDate())
-  const done = out.entries.filter((e) => e.k !== tk)
+  // const done = out.entries.filter((e) => e.k !== tk)
+const done = out.entries.filter((e) => CONFIG.countToday || e.k !== tk)
   out.estDays = done.length
   out.estAvg = done.length ? done.reduce((a, e) => a + e.total, 0) / done.length : out.avg
   if (!done.length) out.estDays = out.logged
